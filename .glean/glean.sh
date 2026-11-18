@@ -221,7 +221,7 @@ extract_triggers() {
 }
 
 # Test whether a lowercased trigger phrase fires against lowercased input.
-# Prefers word-boundary matching so `chai` no longer fires inside "chair";
+# Prefers word-boundary matching so `cat` no longer fires inside "category";
 # boundary = any non-[a-z0-9] (hyphens/apostrophes count as boundaries). Falls
 # back to plain substring when grep -P is unavailable, so recall degrades to its
 # former behaviour rather than erroring on a non-PCRE grep.

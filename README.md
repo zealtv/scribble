@@ -32,12 +32,12 @@ A finding is one markdown file at `findings/<id>.md`, it only needs two things:
 - **Description** — first non-empty line *between* the title and the next
   heading. One sentence. It is your **recall cue**: the line an agent reads in
   `INDEX.md` to decide whether to pull this finding, so write it the way the
-  finding would come up ("when the user logs branded foods by shorthand…"), not
+  finding would come up ("when the user refers to a project by its nickname…"), not
   as a librarian's abstract.
 
 Everything else is free prose. Findings can link to other resources. The supplied `distil.md` *suggests* common sections:
 
-- **Triggers** — a short list of literals under `## Triggers` (one per bullet, or comma separated) that you'd lose to paraphrase: product names, error strings, identifiers, and user shorthand aliases your description wouldn't contain (`roo burger`, `model exited 127`, `DEMO_KEY`). *Not* a keyword dump, and not a restatement of your title — the description already carries the topic. `recall` matches triggers on **whole words** (so `chai` no longer fires inside "chair"), so write the bare word a real message contains — one-word aliases like `chai`, `tempeh` are fine. Triggers are optional and feed two paths: `fetch` searches them loosely for an agent, and `recall` matches them deterministically against inbound text. A finding with none still surfaces through `INDEX.md`, but nothing will pull its body in by trigger.
+- **Triggers** — a short list of literals under `## Triggers` (one per bullet, or comma separated) that you'd lose to paraphrase: product names, error strings, identifiers, and user shorthand aliases your description wouldn't contain (`nightly build`, `model exited 127`, `DEMO_KEY`). *Not* a keyword dump, and not a restatement of your title — the description already carries the topic. `recall` matches triggers on **whole words** (so `cat` no longer fires inside "category"), so write the bare word a real message contains — one-word aliases like `staging`, `deploy` are fine. Triggers are optional and feed two paths: `fetch` searches them loosely for an agent, and `recall` matches them deterministically against inbound text. A finding with none still surfaces through `INDEX.md`, but nothing will pull its body in by trigger.
 - **Associations** — wikilinks `[[id]]` under `##Associations` that resolve to `findings/<id>.md`. Associations are just bullet links - nothing parses them, but they read well and an agent can grep for backlinks trivially.
 - **Context** — examples, references, and longer notes can live under `## Context`, and can be loaded on demand for leaner systems.
 - **Why** - reasoning or historical context.
@@ -131,7 +131,7 @@ findings mention these terms?"*, `recall` takes a block of text — typically an
 inbound message — and asks *"which findings' triggers fire on this text?"*
 
 ```sh
-./glean.sh recall "logged a protein bread and a roo burger"   # text as args
+./glean.sh recall "started the nightly build on staging"     # text as args
 echo "$inbound_message" | ./glean.sh recall                   # or on stdin
 ```
 
