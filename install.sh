@@ -15,7 +15,7 @@ dest="$target/.glean"
 mkdir -p "$dest"
 cp -f "$REPO_DIR/.glean/glean.sh" "$dest/glean.sh"
 chmod +x "$dest/glean.sh"
-cp -f "$REPO_DIR/README.md" "$dest/README.md"
+cp -f "$REPO_DIR/.glean/README.md" "$dest/README.md"
 if [ ! -e "$dest/distil.md" ] && [ -e "$REPO_DIR/.glean/distil.md" ]; then
   cp "$REPO_DIR/.glean/distil.md" "$dest/distil.md"
 fi
