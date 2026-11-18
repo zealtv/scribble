@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # usage: ./install.sh <host-dir>
-# Lays down a .glean/ at the host directory — a sanctioned standalone install
-# for scopes not delivered by any bundle. Idempotent: re-running repairs
-# glean.sh and README.md and re-seeds missing trays (via glean.sh init); it
-# never touches findings or the host-customized distil.md (copied only when
-# absent).
+# Upgrades the .glean/ at the host directory (it also makes one if absent).
+# To install, copy the .glean/ directory; this script is the upgrade path.
+# It refreshes what glean ships (glean.sh, README.md), seeds what is absent
+# (the trays, distil.md), and never touches findings or the host-owned
+# distil.md. Re-running changes nothing.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,9 +13,12 @@ target="${1:?usage: install.sh <host-dir>}"
 
 dest="$target/.glean"
 mkdir -p "$dest"
-cp -f "$REPO_DIR/.glean/glean.sh" "$dest/glean.sh"
+# Source and destination can be the same file (./install.sh .): skip the copy.
+[ "$REPO_DIR/.glean/glean.sh" -ef "$dest/glean.sh" ] ||
+  cp -f "$REPO_DIR/.glean/glean.sh" "$dest/glean.sh"
 chmod +x "$dest/glean.sh"
-cp -f "$REPO_DIR/.glean/README.md" "$dest/README.md"
+[ "$REPO_DIR/.glean/README.md" -ef "$dest/README.md" ] ||
+  cp -f "$REPO_DIR/.glean/README.md" "$dest/README.md"
 if [ ! -e "$dest/distil.md" ] && [ -e "$REPO_DIR/.glean/distil.md" ]; then
   cp "$REPO_DIR/.glean/distil.md" "$dest/distil.md"
 fi
