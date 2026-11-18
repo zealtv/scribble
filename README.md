@@ -8,6 +8,7 @@ Copy `.glean/` into your project:
 
 ```sh
 git clone https://github.com/zealtv/glean
+mkdir -p my-project
 cp -R glean/.glean my-project/
 ```
 
